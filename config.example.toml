@@ -1,0 +1,23 @@
+# incident-monitor configuration (non-secret settings only).
+# Copy to config.toml and edit. Secrets come from environment variables:
+#   TG_API_ID, TG_API_HASH, ANTHROPIC_API_KEY, DISCORD_WEBHOOK_URL
+
+[telegram]
+# Channels to monitor: @username or numeric channel id (as a string).
+# Empty list = monitor every channel this account receives updates from.
+channels = ["@durov", "-1001234567890"]
+# Path to the persisted session file (created by `incident-monitor login`).
+session_path = "session.session"
+
+[analyzer]
+# Claude model. Cost-effective default; use "claude-opus-4-8" for higher accuracy.
+model = "claude-haiku-4-5"
+max_tokens = 1024
+# Skip messages shorter than this (characters) without calling the API.
+min_text_len = 16
+# Max concurrent analyses.
+concurrency = 4
+
+[discord]
+# Optional username override for the webhook message.
+# username = "incident-monitor"

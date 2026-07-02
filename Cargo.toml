@@ -1,0 +1,29 @@
+[package]
+name = "incident-monitor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.103"
+async-trait = "0.1.89"
+chrono = { version = "0.4.45", features = ["serde"] }
+dotenvy = "0.15.7"
+grammers-client = { git = "https://github.com/Lonami/grammers", version = "0.8.1" }
+grammers-session = { git = "https://github.com/Lonami/grammers", version = "0.8.0" }
+grammers-mtsender = { git = "https://github.com/Lonami/grammers", version = "0.8.0" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+thiserror = "2.0.18"
+tokio = { version = "1.52.3", features = ["full"] }
+toml = "1.1.2"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# grammers (via grammers-crypto -> glass_pumpkin ^1.x) depends on `core2`, whose
+# every published version was yanked from crates.io AND whose upstream repo was
+# emptied, making the whole tree unbuildable. We vendor the (still CDN-hosted)
+# core2 0.4.0 tarball under vendor/core2 and redirect to it. Version 0.4.0
+# satisfies glass_pumpkin's `^0.4` requirement, unblocking the build reproducibly.
+[patch.crates-io]
+core2 = { path = "vendor/core2" }

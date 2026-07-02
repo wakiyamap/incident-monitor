@@ -1,0 +1,7 @@
+/target
+# Secrets and local config
+.env
+config.toml
+# Persisted Telegram session (contains auth material)
+*.session
+*.session-journal
